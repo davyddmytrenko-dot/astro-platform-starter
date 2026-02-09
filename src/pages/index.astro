@@ -1,19 +1,66 @@
----
-import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Android System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  margin: 0;
+  background: #000;
+  color: #bdbdbd;
+  font-family: Roboto, Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+.box {
+  text-align: center;
+  width: 90%;
+}
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #222;
+  border-top: 4px solid #bdbdbd;
+  border-radius: 50%;
+  animation: spin 1.2s linear infinite;
+  margin: 20px auto;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.small {
+  font-size: 14px;
+  opacity: 0.7;
+  margin-top: 10px;
+}
+.error {
+  color: #ff5252;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="error">Android System Failure</div>
+  <div class="spinner"></div>
+  <div id="text">Optimizing apps 1 of 347</div>
+  <div class="small">Do not turn off your device</div>
+</div>
 
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
----
-
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
-</Layout>
+<script>
+let app = 1;
+let total = 347;
+setInterval(() => {
+  if (app < total) {
+    app++;
+    document.getElementById("text").innerText =
+      "Optimizing apps " + app + " of " + total;
+  }
+}, 1200);
+</script>
+</body>
+</html>
